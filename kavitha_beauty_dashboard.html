@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Kavitha Beauty Products — Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --rose:        #e8a0a8;
+      --rose-light:  #f7dde0;
+      --rose-dark:   #c4707b;
+      --blush:       #fdf0f2;
+      --beige:       #faf5f0;
+      --beige-mid:   #f0e8df;
+      --cream:       #fffdf9;
+      --sand:        #d4b8a0;
+      --sand-dark:   #a88870;
+      --text-dark:   #3a2d2d;
+      --text-mid:    #6b5050;
+      --text-light:  #9c8080;
+      --white:       #ffffff;
+      --shadow-sm:   0 2px 10px rgba(180,120,120,.08);
+      --shadow-md:   0 6px 24px rgba(180,120,120,.13);
+      --shadow-lg:   0 16px 48px rgba(180,120,120,.18);
+      --radius-sm:   10px;
+      --radius-md:   18px;
+      --radius-lg:   28px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--beige);
+      color: var(--text-dark);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ─────────────────────────────────────────── */
+    header {
+      background: linear-gradient(135deg, #c4707b 0%, #e8a0a8 55%, #d4b8a0 100%);
+      color: var(--white);
+      padding: 0 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1.2rem 0;
+    }
+
+    .brand { display: flex; align-items: center; gap: .75rem; }
+
+    .brand-icon {
+      width: 46px; height: 46px;
+      background: rgba(255,255,255,.22);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.5rem;
+      backdrop-filter: blur(4px);
+      border: 1.5px solid rgba(255,255,255,.35);
+    }
+
+    .brand-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: .02em;
+      line-height: 1.2;
+    }
+
+    .brand-text span {
+      font-size: .78rem;
+      font-weight: 400;
+      opacity: .85;
+      letter-spacing: .04em;
+    }
+
+    nav { display: flex; gap: .25rem; flex-wrap: wrap; }
+
+    nav a {
+      color: rgba(255,255,255,.88);
+      text-decoration: none;
+      padding: .45rem .95rem;
+      border-radius: 50px;
+      font-size: .875rem;
+      font-weight: 500;
+      letter-spacing: .02em;
+      transition: background .2s, color .2s;
+    }
+
+    nav a:hover, nav a.active {
+      background: rgba(255,255,255,.22);
+      color: var(--white);
+    }
+
+    /* ── MAIN ────────────────────────────────────────────── */
+    main {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 2.5rem 2rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: .55rem;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1.5px;
+      background: var(--beige-mid);
+      margin-left: .5rem;
+    }
+
+    /* ── SUMMARY CARDS ───────────────────────────────────── */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 1.6rem 1.5rem;
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--rose-light);
+      transition: transform .22s ease, box-shadow .22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -30px; right: -30px;
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      opacity: .08;
+    }
+
+    .card:nth-child(1)::before { background: var(--rose-dark); }
+    .card:nth-child(2)::before { background: #8fb8c4; }
+    .card:nth-child(3)::before { background: #b8c48f; }
+    .card:nth-child(4)::before { background: #c4a88f; }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-icon { font-size: 1.75rem; margin-bottom: .6rem; display: block; }
+
+    .card-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1;
+      margin-bottom: .35rem;
+    }
+
+    .card-label {
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--text-light);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+
+    .card-delta {
+      margin-top: .8rem;
+      font-size: .78rem;
+      color: var(--rose-dark);
+      font-weight: 500;
+    }
+
+    .card-delta.up { color: #7cb87a; }
+    .card-delta.warn { color: #e0986a; }
+
+    /* ── TABLE SECTION ───────────────────────────────────── */
+    .table-wrap {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--rose-light);
+      overflow: hidden;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+
+    thead tr {
+      background: linear-gradient(90deg, var(--blush) 0%, #fef5f7 100%);
+    }
+
+    thead th {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      font-size: .78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .07em;
+      color: var(--rose-dark);
+    }
+
+    tbody tr {
+      border-top: 1px solid var(--rose-light);
+      transition: background .15s;
+    }
+
+    tbody tr:hover { background: var(--blush); }
+
+    tbody td {
+      padding: .95rem 1.25rem;
+      font-size: .9rem;
+      color: var(--text-mid);
+      vertical-align: middle;
+    }
+
+    tbody td:first-child { font-weight: 500; color: var(--text-dark); }
+
+    .badge {
+      display: inline-block;
+      padding: .28rem .75rem;
+      border-radius: 50px;
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .badge-green { background: #e8f5e4; color: #5a9e55; }
+    .badge-orange { background: #fef1e6; color: #c47a38; }
+    .badge-rose { background: var(--rose-light); color: var(--rose-dark); }
+    .badge-blue { background: #e6f0fe; color: #4a78c4; }
+
+    /* ── TWO COLUMN LAYOUT ───────────────────────────────── */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    /* ── ORDERS ──────────────────────────────────────────── */
+    .orders-list {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--rose-light);
+      overflow: hidden;
+    }
+
+    .order-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 1fr auto auto;
+      align-items: center;
+      gap: 1rem;
+      padding: .95rem 1.25rem;
+      border-bottom: 1px solid var(--rose-light);
+      transition: background .15s;
+    }
+
+    .order-row:last-child { border-bottom: none; }
+    .order-row:hover { background: var(--blush); }
+
+    .order-row.header {
+      background: linear-gradient(90deg, var(--blush) 0%, #fef5f7 100%);
+      font-size: .75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--rose-dark);
+    }
+
+    .order-id { font-family: 'DM Sans', monospace; font-size: .82rem; color: var(--text-light); }
+    .order-customer { font-weight: 500; font-size: .88rem; color: var(--text-dark); }
+    .order-product { font-size: .85rem; color: var(--text-mid); }
+    .order-amount { font-weight: 600; font-size: .9rem; color: var(--text-dark); white-space: nowrap; }
+
+    /* ── FORM ────────────────────────────────────────────── */
+    .form-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid var(--rose-light);
+      padding: 1.75rem 1.5rem;
+    }
+
+    .form-card .section-title { margin-bottom: 1.5rem; }
+
+    .form-group { margin-bottom: 1.1rem; }
+
+    .form-group label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      margin-bottom: .4rem;
+      letter-spacing: .03em;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: .72rem 1rem;
+      border: 1.5px solid var(--beige-mid);
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      color: var(--text-dark);
+      background: var(--cream);
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .form-group input:focus {
+      border-color: var(--rose);
+      box-shadow: 0 0 0 3px rgba(232,160,168,.18);
+    }
+
+    .form-group input::placeholder { color: var(--text-light); }
+
+    .btn-submit {
+      width: 100%;
+      padding: .85rem;
+      background: linear-gradient(135deg, var(--rose-dark), var(--rose));
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: 'DM Sans', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      cursor: pointer;
+      margin-top: .5rem;
+      transition: opacity .2s, transform .18s;
+    }
+
+    .btn-submit:hover { opacity: .88; transform: translateY(-1px); }
+    .btn-submit:active { transform: translateY(0); }
+
+    /* ── FOOTER ──────────────────────────────────────────── */
+    footer {
+      background: linear-gradient(90deg, var(--rose-dark), var(--rose), var(--sand));
+      color: rgba(255,255,255,.88);
+      text-align: center;
+      padding: 1.4rem 2rem;
+      font-size: .82rem;
+      letter-spacing: .04em;
+    }
+
+    footer span { opacity: .7; }
+
+    /* ── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      main { padding: 1.5rem 1rem 3rem; }
+      .cards-grid { grid-template-columns: 1fr 1fr; gap: .85rem; }
+      .card { padding: 1.2rem 1rem; }
+      .card-value { font-size: 1.7rem; }
+      .order-row { grid-template-columns: 70px 1fr 1fr auto; font-size: .82rem; gap: .5rem; padding: .8rem 1rem; }
+      .order-row > *:nth-child(3) { display: none; }
+      thead th, tbody td { padding: .8rem .9rem; font-size: .82rem; }
+      nav a { padding: .4rem .7rem; font-size: .82rem; }
+    }
+
+    @media (max-width: 420px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .header-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ───────────────────────────────────────────── -->
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-icon">🌸</div>
+      <div class="brand-text">
+        <h1>Kavitha Beauty Products</h1>
+        <span>📍 Shoranur, Kerala</span>
+      </div>
+    </div>
+    <nav>
+      <a href="#" class="active">🏠 Home</a>
+      <a href="#products">🧴 Products</a>
+      <a href="#orders">📦 Orders</a>
+      <a href="#add">➕ Add</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ── MAIN ─────────────────────────────────────────────── -->
+<main>
+
+  <!-- Summary Cards -->
+  <section>
+    <div class="section-title">✨ Overview</div>
+    <div class="cards-grid">
+      <div class="card">
+        <span class="card-icon">🧴</span>
+        <div class="card-value">124</div>
+        <div class="card-label">Total Products</div>
+        <div class="card-delta up">▲ 8 added this week</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">📦</span>
+        <div class="card-value">386</div>
+        <div class="card-label">Total Orders</div>
+        <div class="card-delta up">▲ 14 today</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">💰</span>
+        <div class="card-value">₹8,240</div>
+        <div class="card-label">Daily Sales</div>
+        <div class="card-delta">→ Updated now</div>
+      </div>
+      <div class="card">
+        <span class="card-icon">⚠️</span>
+        <div class="card-value">7</div>
+        <div class="card-label">Low Stock Items</div>
+        <div class="card-delta warn">▼ Restock needed</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Table -->
+  <section id="products">
+    <div class="section-title">🧴 Products</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Product Name</th>
+            <th>Category</th>
+            <th>Price (₹)</th>
+            <th>Stock</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>🧴 Herbal Shampoo</td>
+            <td>Hair Care</td>
+            <td>₹180</td>
+            <td>85</td>
+            <td><span class="badge badge-green">In Stock</span></td>
+          </tr>
+          <tr>
+            <td>🌿 Aloe Face Cream</td>
+            <td>Skin Care</td>
+            <td>₹250</td>
+            <td>6</td>
+            <td><span class="badge badge-orange">Low Stock</span></td>
+          </tr>
+          <tr>
+            <td>💧 Coconut Hair Oil</td>
+            <td>Hair Care</td>
+            <td>₹120</td>
+            <td>140</td>
+            <td><span class="badge badge-green">In Stock</span></td>
+          </tr>
+          <tr>
+            <td>🪻 Rose Soap Bar</td>
+            <td>Body Care</td>
+            <td>₹60</td>
+            <td>4</td>
+            <td><span class="badge badge-orange">Low Stock</span></td>
+          </tr>
+          <tr>
+            <td>✨ Sandalwood Scrub</td>
+            <td>Skin Care</td>
+            <td>₹320</td>
+            <td>52</td>
+            <td><span class="badge badge-green">In Stock</span></td>
+          </tr>
+          <tr>
+            <td>💄 Kohl Kajal</td>
+            <td>Makeup</td>
+            <td>₹95</td>
+            <td>200</td>
+            <td><span class="badge badge-green">In Stock</span></td>
+          </tr>
+          <tr>
+            <td>🌹 Body Lotion SPF</td>
+            <td>Body Care</td>
+            <td>₹280</td>
+            <td>3</td>
+            <td><span class="badge badge-orange">Low Stock</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Orders + Add Product -->
+  <div class="two-col">
+
+    <!-- Orders -->
+    <section id="orders">
+      <div class="section-title">📦 Recent Orders</div>
+      <div class="orders-list">
+        <div class="order-row header">
+          <span>Order ID</span>
+          <span>Customer</span>
+          <span>Product</span>
+          <span>Amount</span>
+          <span>Status</span>
+        </div>
+        <div class="order-row">
+          <span class="order-id">#KB1042</span>
+          <span class="order-customer">Meera Nair</span>
+          <span class="order-product">Aloe Face Cream</span>
+          <span class="order-amount">₹250</span>
+          <span class="badge badge-green">Done</span>
+        </div>
+        <div class="order-row">
+          <span class="order-id">#KB1041</span>
+          <span class="order-customer">Lakshmi R.</span>
+          <span class="order-product">Herbal Shampoo</span>
+          <span class="order-amount">₹360</span>
+          <span class="badge badge-green">Done</span>
+        </div>
+        <div class="order-row">
+          <span class="order-id">#KB1040</span>
+          <span class="order-customer">Anitha K.</span>
+          <span class="order-product">Coconut Oil × 2</span>
+          <span class="order-amount">₹240</span>
+          <span class="badge badge-blue">Shipped</span>
+        </div>
+        <div class="order-row">
+          <span class="order-id">#KB1039</span>
+          <span class="order-customer">Priya Menon</span>
+          <span class="order-product">Rose Soap × 3</span>
+          <span class="order-amount">₹180</span>
+          <span class="badge badge-blue">Shipped</span>
+        </div>
+        <div class="order-row">
+          <span class="order-id">#KB1038</span>
+          <span class="order-customer">Divya S.</span>
+          <span class="order-product">Kohl Kajal</span>
+          <span class="order-amount">₹95</span>
+          <span class="badge badge-orange">Pending</span>
+        </div>
+        <div class="order-row">
+          <span class="order-id">#KB1037</span>
+          <span class="order-customer">Suma Pillai</span>
+          <span class="order-product">Sandalwood Scrub</span>
+          <span class="order-amount">₹320</span>
+          <span class="badge badge-rose">Processing</span>
+        </div>
+        <div class="order-row">
+          <span class="order-id">#KB1036</span>
+          <span class="order-customer">Rekha V.</span>
+          <span class="order-product">Body Lotion SPF</span>
+          <span class="order-amount">₹280</span>
+          <span class="badge badge-orange">Pending</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Add Product Form -->
+    <section id="add">
+      <div class="form-card">
+        <div class="section-title">➕ Add Product</div>
+        <div class="form-group">
+          <label>🏷️ Product Name</label>
+          <input type="text" placeholder="e.g. Rose Water Toner" />
+        </div>
+        <div class="form-group">
+          <label>💰 Price (₹)</label>
+          <input type="number" placeholder="e.g. 150" min="0" />
+        </div>
+        <div class="form-group">
+          <label>📦 Quantity in Stock</label>
+          <input type="number" placeholder="e.g. 50" min="0" />
+        </div>
+        <div class="form-group">
+          <label>🗂️ Category</label>
+          <input type="text" placeholder="e.g. Skin Care" />
+        </div>
+        <button class="btn-submit" onclick="this.textContent='✅ Product Added!'; setTimeout(()=>this.textContent='🌸 Add to Inventory',1800)">
+          🌸 Add to Inventory
+        </button>
+      </div>
+    </section>
+
+  </div><!-- /two-col -->
+
+</main>
+
+<!-- ── FOOTER ────────────────────────────────────────────── -->
+<footer>
+  🌸 Kavitha Beauty Products &nbsp;·&nbsp; Shoranur, Kerala &nbsp;
+  <span>© 2025 All rights reserved</span>
+</footer>
+
+</body>
+</html>
